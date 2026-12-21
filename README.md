@@ -1,5 +1,7 @@
 # Luma Smart Screen
 
+**[Download Luma for Windows x64](https://raw.githubusercontent.com/monojoycodes/luma-smart-screen/main/Luma.zip)** — Extract All, then open **Start Luma.cmd**. No Node.js installation needed. [Windows guide](windows/README.md)
+
 **[Download Luma TV APK · v0.1](https://raw.githubusercontent.com/monojoycodes/luma-smart-screen/main/tv.apk)** — Android TV and Google TV 8+. Open the link in Downloader on your TV stick. This is a locally signed test build.
 
 **A better Echo Show-style screen for the devices you already own.**
@@ -14,6 +16,7 @@ Luma turns a spare phone, a desktop browser or an Android TV into a quiet, perso
 
 | Platform | What you get | What you need |
 | --- | --- | --- |
+| [Windows portable](windows/) | The web host in an app window with the runtime included | Windows x64 and a browser |
 | [Web](web/) | The original display, setup wizard, device pairing and optional Google connections | Node.js 22+ and a modern browser |
 | [Android phone](android/) | Native Kotlin and Canvas, black OLED outlines, full colour, manual display and charging screensaver | Android 8+ |
 | [Android TV](android-tv/) | The web artwork in a TV app with remote controls, standalone weather and a screensaver service | Android TV or Google TV 8+ with a working Android System WebView |
@@ -61,6 +64,6 @@ Luma is a local, single-household project. The desktop host stores settings, pai
 
 Google access requires a one-time [host configuration](web/README.md#optional-google-setup). Users choose what to share. Hiding a source in Luma does not revoke permissions already granted at Google. Review the display before using it in a shared room.
 
-The Android build scripts produce locally signed test packages. Only the TV test APK is included. Signing keys are excluded. Physical-device testing is still needed for vendor-specific screensaver and fullscreen behaviour.
+The Android build scripts produce locally signed test packages. The TV test APK and portable Windows ZIP are included. Signing keys are excluded. Physical-device testing is still needed for vendor-specific screensaver and fullscreen behaviour.
 
 Luma is an independent project and has no affiliation with Amazon or Echo Show.
