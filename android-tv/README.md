@@ -1,5 +1,7 @@
 # Luma TV 0.1
 
+**[Download Luma TV APK · v0.1](https://raw.githubusercontent.com/monojoycodes/luma-smart-screen/main/tv.apk)** — Android TV and Google TV 8+. Open the link in Downloader on your TV stick. This is a locally signed test build.
+
 Local test APK for Android TV and Google TV with Android 8 or later and a working Android System WebView. The TV launcher, setup, remote handling, network access and DreamService are Kotlin. The bundled desktop HTML, CSS and JavaScript draw the ambient display inside an app-owned WebView. No separate browser is needed. The TV and phone packages have different app IDs.
 
 ## Install

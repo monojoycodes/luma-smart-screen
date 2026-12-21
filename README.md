@@ -1,5 +1,7 @@
 # Luma Smart Screen
 
+**[Download Luma TV APK · v0.1](https://raw.githubusercontent.com/monojoycodes/luma-smart-screen/main/tv.apk)** — Android TV and Google TV 8+. Open the link in Downloader on your TV stick. This is a locally signed test build.
+
 **A better Echo Show-style screen for the devices you already own.**
 
 Luma turns a spare phone, a desktop browser or an Android TV into a quiet, personal smart display. Watch the sky change with the forecast, see the next sunrise and glance at your calendar without opening another app. No dedicated smart display or Amazon account is required.
@@ -59,6 +61,6 @@ Luma is a local, single-household project. The desktop host stores settings, pai
 
 Google access requires a one-time [host configuration](web/README.md#optional-google-setup). Users choose what to share. Hiding a source in Luma does not revoke permissions already granted at Google. Review the display before using it in a shared room.
 
-The Android build scripts produce locally signed test packages. No production signing keys or APKs are committed. Physical-device testing is still needed for vendor-specific screensaver and fullscreen behaviour.
+The Android build scripts produce locally signed test packages. Only the TV test APK is included. Signing keys are excluded. Physical-device testing is still needed for vendor-specific screensaver and fullscreen behaviour.
 
 Luma is an independent project and has no affiliation with Amazon or Echo Show.
