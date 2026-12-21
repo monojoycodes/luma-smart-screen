@@ -1,0 +1,15 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="studio.luma.ambient" android:versionCode="6" android:versionName="0.6">
+<uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
+<uses-permission android:name="android.permission.INTERNET"/>
+<uses-permission android:name="android.permission.READ_CALENDAR"/>
+<application android:allowBackup="false" android:usesCleartextTraffic="true" android:theme="@android:style/Theme.Material.NoActionBar" android:label="Luma" android:icon="@drawable/logo">
+<activity android:name=".Main" android:exported="true" android:windowSoftInputMode="adjustResize">
+<intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity>
+<activity android:name=".Show" android:exported="false"/>
+<activity android:name=".ChargingDisplay" android:exported="false"
+ android:taskAffinity="studio.luma.ambient.charging" android:excludeFromRecents="true"
+ android:launchMode="singleTask" android:noHistory="true" android:showWhenLocked="true"
+ android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen"/>
+<service android:name=".Saver" android:label="Luma" android:permission="android.permission.BIND_DREAM_SERVICE" android:exported="true">
+<intent-filter><action android:name="android.service.dreams.DreamService"/><category android:name="android.intent.category.DEFAULT"/></intent-filter>
+</service></application></manifest>

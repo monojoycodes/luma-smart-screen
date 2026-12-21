@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Set up Luma</title><link rel="stylesheet" href="/setup.css"></head>
+<body>
+<header><span class="logo"><svg aria-hidden="true" viewBox="0 0 40 40"><circle cx="20" cy="20" r="12" stroke="currentColor" fill="none" stroke-width="14" stroke-dasharray="3.14 3.14"/></svg>LUMA</span><a href="/" id="exit" hidden>Return to display ↗</a></header>
+<main>
+<div id="journey" aria-label="Setup progress"></div>
+<section id="intro" hidden>
+<small>YOUR AMBIENT DISPLAY</small>
+<h1>Meet <em>Luma.</em></h1>
+<p>A quiet space for your day, made yours.</p>
+<form id="start"><label for="name">What should I call you?</label><input id="name" maxlength="20" autocomplete="given-name" placeholder="Your first name" required>
+<button class="primary">Continue <span>→</span></button></form>
+<button class="link" id="codeStart" hidden>Pair a TV with a code</button>
+<button class="link" id="skipName">Use the name saved on my PC</button>
+</section>
+<section id="device" hidden>
+<small>LET’S GET STARTED</small><h1>Welcome, <em id="who"></em></h1><p>Where are you setting up Luma?</p>
+<div class="devices">
+<button id="tv"><svg viewBox="0 0 40 40"><rect x="3" y="6" width="34" height="24" rx="4"/><path d="M14 35h12"/></svg>I’m on a TV</button>
+<button id="pc"><svg viewBox="0 0 40 40"><rect x="6" y="7" width="28" height="21" rx="3"/><path d="M2 32h36"/></svg>I’m on my PC</button>
+</div><button class="link" data-back="intro">← Edit name</button>
+</section>
+<section id="link" hidden><small>TV PAIRING</small><h2>Set up on your PC</h2>
+<p>Scan with a device on the same Wi-Fi to send a request. Or open <b>127.0.0.1:4317/setup</b> on the PC running Luma and enter this code.</p>
+<img id="qr" alt="Scan to request TV pairing"><strong id="pin"></strong><p id="waiting" role="status">Waiting for PC approval · valid for 10 minutes</p>
+<button id="renew" hidden>Get a new code</button><button class="link" data-back="device">← Back</button>
+<a class="link" href="/#pin" id="legacy">Enter a code from your PC instead</a></section>
+<section id="approve" hidden><small>LINK A DISPLAY</small><h2>Pair your TV</h2>
+<p>Only enter the code shown on your own TV. This TV will receive the content you choose for your household.</p>
+<form id="check"><input id="code" aria-label="TV code" placeholder="6-digit code" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6"><button class="primary">Check code →</button></form>
+<button data-back="intro" class="link">← Back</button></section>
+<section id="remote" hidden><small>LOCAL NETWORK</small><h2 id="remoteHeading">Continue on the host PC</h2><p id="instructions">Open this address on the computer running Luma. Only that computer can change account access.</p><b>http://127.0.0.1:4317/setup</b><button class="link" data-back="device">← Back</button></section>
+<section id="connect" hidden><small>CONNECTIONS</small><h2>Make it <em>personal.</em></h2>
+<p id="account">Sign in to identify your Google account. You’ll choose what to share next.</p>
+<button id="signin" class="primary"><span class="g">G</span> Sign in with Google</button>
+<p id="registration" hidden>Google sign-in is waiting for the host to finish setup. You can continue with local features.</p>
+<button id="continue" class="link">Continue without Google →</button>
+<button id="disconnectSetup" class="link" hidden>Disconnect Google</button>
+<button id="pairPC" class="link">Pair a TV with a code</button>
+<button class="link" data-back="device">← Back</button></section>
+<section id="access" hidden><small>DISPLAY PERMISSIONS</small><h2>What can Luma <em>show?</em></h2>
+<p id="sharingHint">Only selected content appears on this PC and paired TVs.</p>
+<form id="choose">
+<label hidden><input type="checkbox" id="photos"><span>Google Photos<small>Pick up to 12 photos to save on this PC and show on paired TVs. Turning off deletes Luma’s copies.</small></span></label>
+<label><input type="checkbox" id="mail"><span>Gmail<small>Unread count and VIP senders. No message bodies.</small></span></label>
+<label><input type="checkbox" id="googleCalendar"><span>Calendar<small>Upcoming events from Google or your linked calendar.</small></span></label>
+<label><input type="checkbox" id="tasks"><span>Tasks<small>Local reminders and dated Google Tasks.</small></span></label>
+<label><input type="checkbox" id="important"><span>Important notifications<small>Count of important mail among the last 10 unread messages. Uses Gmail metadata.</small></span></label>
+<p id="consent"></p><button class="primary" id="save">Save choices →</button></form>
+<button class="link" data-back="connect">← Connections</button>
+</section>
+<section id="finish" hidden><small>YOUR DISPLAY</small><h2 id="result">Ready to go.</h2><p id="summary"></p>
+<div id="pickArea" hidden><button id="pick">Choose Google Photos ↗</button><p id="pickStatus"></p><a id="pickerLink" hidden target="_blank" rel="noreferrer">Open Google Photos ↗</a></div>
+<p id="pairSummary"></p>
+<button class="primary" id="done">Open Luma →</button><button id="cancelPair" class="link" hidden>Cancel pairing</button><button class="link" data-back="access">Review choices</button></section>
+<p id="error" role="alert"></p><div id="request" hidden><button id="viewRequest"></button></div>
+</main><footer> LUMA <i></i> SETUP</footer><script src="/setup.js"></script></body></html>

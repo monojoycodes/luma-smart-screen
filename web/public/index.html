@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Luma · Ambient display</title><link rel="stylesheet" href="/style.css"></head>
+<body data-page="home">
+<canvas width="1280" height="720"></canvas><div id="shade"></div>
+<main id="screen" hidden><img hidden id="memory" alt="">
+<header><div class="brand" id="brand"><svg class="mark" viewBox="0 0 48 48"><ellipse cx="24" cy="13" rx="2.8" ry="11" transform="rotate(0 24 24)" fill="currentColor" stroke="none"/><ellipse cx="24" cy="13" rx="2.8" ry="11" transform="rotate(30 24 24)" fill="currentColor" stroke="none"/><ellipse cx="24" cy="13" rx="2.8" ry="11" transform="rotate(60 24 24)" fill="currentColor" stroke="none"/><ellipse cx="24" cy="13" rx="2.8" ry="11" transform="rotate(90 24 24)" fill="currentColor" stroke="none"/><ellipse cx="24" cy="13" rx="2.8" ry="11" transform="rotate(120 24 24)" fill="currentColor" stroke="none"/><ellipse cx="24" cy="13" rx="2.8" ry="11" transform="rotate(150 24 24)" fill="currentColor" stroke="none"/><ellipse cx="24" cy="13" rx="2.8" ry="11" transform="rotate(180 24 24)" fill="currentColor" stroke="none"/><ellipse cx="24" cy="13" rx="2.8" ry="11" transform="rotate(210 24 24)" fill="currentColor" stroke="none"/><ellipse cx="24" cy="13" rx="2.8" ry="11" transform="rotate(240 24 24)" fill="currentColor" stroke="none"/><ellipse cx="24" cy="13" rx="2.8" ry="11" transform="rotate(270 24 24)" fill="currentColor" stroke="none"/><ellipse cx="24" cy="13" rx="2.8" ry="11" transform="rotate(300 24 24)" fill="currentColor" stroke="none"/><ellipse cx="24" cy="13" rx="2.8" ry="11" transform="rotate(330 24 24)" fill="currentColor" stroke="none"/></svg>LUMA</div><div class="row">
+<span id="miniTime"></span><button id="weather"><span id="degrees">—</span><div><b id="city">Weather</b><small id="conditions">Updating…</small></div></button>
+<button id="settings" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M3 6h5m4 0h9M3 12h10m4 0h4M3 18h3m4 0h11"/><circle cx="10" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg></button>
+</div></header>
+<section id="home" class="page"><h1 id="greeting">Welcome.</h1><div class="clock"><time id="time"></time><span id="meridian"></span></div><div id="modeLine"></div><div id="date"></div></section>
+<div id="welcome" class="page"><div id="salute"></div><div id="signature"></div><div id="contextLine"></div></div>
+<div id="agenda" class="page">
+<div id="agendaDate"></div>
+<div class="agendaCols">
+<div><div class="agendaTitle">Calendar<button id="moreEvents" hidden aria-label="Next calendar page"></button></div><ul id="agendaEvents"></ul></div>
+<div><div class="agendaTitle">Tasks<button id="moreTasks" hidden aria-label="Next task page"></button></div><ul id="agendaTasks"></ul></div>
+</div>
+<div class="agendaBar"><span id="agendaPrivacy"></span><button id="agendaReveal" hidden></button><button id="agendaClose">Back to display</button></div>
+</div>
+<div id="quotation" class="page"><div id="quoteTop"></div><div id="quoteBottom"></div></div><div id="story" class="page"><div id="kicker"></div><div id="headline"></div><div id="caption"></div></div>
+<div id="forecast"></div>
+<div id="notice"></div><small id="stale"></small>
+<nav aria-label="Screens"><button id="backPage" aria-label="Previous screen">‹</button><span id="dots"></span><button id="nextPage" aria-label="Next screen">›</button></nav>
+<footer><button id="events" hidden><label></label><strong></strong></button><button id="outlook" hidden><label></label><strong></strong></button><button id="status" hidden><label></label><strong></strong></button></footer><button id="expand" aria-label="Toggle full screen"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+</main>
+<aside id="panel" hidden>
+<div class="row"><h2 id="heading"></h2><button id="close" aria-label="Close">×</button></div>
+<button type="button" id="tvBack" hidden>‹  TV controls</button>
+<div id="content"></div>
+<div id="quotesMenu" hidden><p>Original lines from Luma. Use ← and → to browse.</p><button data-theme="calm">Calm</button><button data-theme="focus">Focus</button><button data-theme="curiosity">Curiosity</button><button data-theme="">Return to configured screens</button></div><div id="modeMenu" hidden></div><div id="remoteMenu" hidden><button id="playTV">Pause rotation</button><button id="quotesTV">Quotes</button><button id="modesTV">Display modes</button><button id="forecastTV">Weather forecast</button><button id="agendaTV">Calendar &amp; tasks</button><button id="briefTV">Daily briefing</button><button id="fullTV">Toggle full screen</button><button id="prevTV">‹ Previous</button><button id="nextTV">Next ›</button><button id="exitTV">Back to display</button></div>
+<div id="tools" hidden>
+<div id="tvManager" hidden>
+<div class="row"><button id="pairTV" type="button">Pair TV</button><span id="tvCount"></span></div>
+<div id="instructions" hidden>
+<p>1. On the same Wi-Fi, open this address in your TV browser.</p><div id="tvAddress"></div>
+<p>2. Enter this one-time code on the TV.</p><div id="pinDigits"></div><p id="expires"></p>
+</div>
+</div>
+<div id="displayConfig"><a href="/setup" id="setupLink">Setup &amp; sharing ↗</a><button id="googleShortcut">Connect one Google account</button><button id="appsShortcut">Other connection options</button><div class="row"><button id="quotesPC">Quotes</button><button id="holdPC">Hold this screen</button></div><label>Display name<input id="person" maxlength="20" placeholder="Friend" autocomplete="off"></label>
+<label>Display mode<select id="view"></select></label><p id="modeHint"></p><label>Screen selection<select id="program"><option value="mix">Full rotation</option><option value="clock">Ambient clock</option><option value="hello">Full-screen greetings</option><option value="quotes">Quotes only</option><option value="duet">Clock &amp; greetings</option></select></label>
+<label>Change screens<select id="interval"><option value="180">Every 3 minutes</option><option value="300">Every 5 minutes</option><option value="600">Every 10 minutes</option><option value="90">Every 90 seconds</option><option value="0">Manual only</option></select></label>
+<label>Change greetings and details<select id="textPace"><option value="60">Every minute</option><option value="120">Every 2 minutes</option><option value="300">Every 5 minutes</option><option value="0">Manual only</option></select></label>
+<label>Quote collection<select id="theme"><option value="calm">Calm</option><option value="focus">Focus</option><option value="curiosity">Curiosity</option></select></label>
+<label><input type="checkbox" id="includeQuotes" checked> Include quotes in full rotation</label>
+<p>Use ← and → for screens. Press Space to pause or resume. ↑ and ↓ move between controls.</p>
+
+<button id="push" type="button">Apply to all displays</button><p id="syncInfo">Changes apply to this PC and every paired TV.</p></div>
+<button type="button" id="agendaPC">Calendar &amp; tasks</button> <button type="button" id="briefing">Briefing</button> <button type="button" id="reveal">Show details for 10 min</button>
+<p id="privacy"></p>
+<div id="simpleApps" hidden>
+<h3>Apps without Google Cloud</h3>
+<p>Connect each service separately on this PC.</p>
+<details id="simpleCal"><summary>Calendar · read only</summary>
+<p>Open <a href="https://calendar.google.com/calendar/u/0/r/settings" target="_blank" rel="noreferrer">Google Calendar settings ↗</a>. Under <b>Settings for my calendars</b>, choose your calendar, then <b>Integrate calendar</b>. Copy the <b>Secret address in iCal format</b>.</p>
+<p>The private link grants calendar access. Luma stores it locally in its settings file. Never share it in chat or make your calendar public.</p>
+<input type="password" id="icalOnly" aria-label="Private iCal link" autocomplete="off" placeholder="Paste the secret iCal link here">
+<button id="saveCal" type="button">Connect calendar</button>
+<button id="dropCal" type="button" hidden>Disconnect calendar</button>
+<p id="calResult" role="status"></p>
+</details>
+<details id="simpleGmail"><summary>Gmail · unread count</summary>
+<p id="inboxStatus"></p>
+<div id="mailSetup">
+<p>Google recommends standard Google sign-in. This optional fallback needs <a href="https://myaccount.google.com/signinoptions/two-step-verification" target="_blank" rel="noreferrer">2-Step Verification ↗</a>. If your account allows it, open <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noreferrer">App passwords ↗</a>, name it <b>Luma TV</b> and select Create.</p>
+<p>An app password can grant broader mailbox access. Luma requests only the unread inbox count. The password stays in server memory until you disconnect or restart Luma. Never enter your usual password or a verification code.</p>
+<form id="countLogin" autocomplete="off">
+<input id="inboxUser" required type="email" placeholder="Gmail address" aria-label="Gmail address">
+<input id="inboxKey" required type="password" autocomplete="new-password" placeholder="16-letter Google app password" maxlength="24" aria-label="Google app password">
+<button id="useInbox" type="submit">Connect unread count</button>
+</form>
+</div>
+<button id="dropInbox" type="button" hidden>Disconnect inbox</button>
+<p id="inboxResult" role="status"></p>
+<p>Unavailable? Work, school or protected accounts may restrict app passwords. Keep your account protections on. <a href="https://support.google.com/accounts/answer/185833" target="_blank" rel="noreferrer">Google help ↗</a></p>
+</details>
+<details><summary>Reminders · local</summary>
+<p>Add reminders directly in Luma. They appear on paired displays and stay on this PC. Syncing your Google Tasks list requires Google authorization.</p>
+<button type="button" id="goLocal">Open reminders</button>
+</details>
+<button type="button" id="classicSetup">Open standard Google setup</button>
+</div>
+<details id="commands"><summary>Reminders, tasks &amp; voice commands</summary>
+<p>Type “add a task finish slides” or “move my 3 PM to 4 PM”. Voice uses your browser’s speech service.</p>
+<input id="command" aria-label="Command" placeholder="Add a task …">
+<div class="row"><input type="date" id="due" aria-label="Due date"><input type="time" id="dueTime" aria-label="Local deadline time"></div>
+<p>Include “hackathon” for a countdown. Adding a time saves the deadline locally.</p>
+<button id="mic" type="button">Speak</button> <button id="review" type="button">Review action</button>
+<p id="preview"></p><button id="confirm" type="button" hidden>Confirm change</button> <button id="cancel" type="button" hidden>Cancel</button></details>
+</div>
+<form id="prefs" hidden>
+
+<details id="googleSetup"><summary>One Google account</summary>
+<p>Sign in once on this PC for all paired TVs. Luma requests Gmail metadata, read-only calendar events and read-only tasks. It shows unread counts, VIP matches, upcoming events and tasks due today.</p>
+<button type="button" id="unified">Sign in with Google</button>
+<p id="singleStatus" role="status"></p>
+<div id="clientSetup">
+<p>Luma needs a Google Desktop app registration before sign-in. If the app owner already registered it, choose the client JSON here.</p>
+<input type="file" id="oneClient" accept=".json" aria-label="Google Desktop client JSON">
+<button id="showSetup" type="button">How to register Luma</button>
+<button type="button" id="noCloud">Without Google Cloud</button>
+</div>
+<div id="serviceStatus"></div>
+<p id="connection" role="status"></p>
+<button id="readOnly" type="button">Calendar only · use iCal</button>
+<details id="advancedGoogle"><summary>Registration guide and optional editing permissions</summary><div id="walkthrough">
+<div id="stepLabel"></div>
+<div class="guideStep"><h3>Create your Luma project</h3>
+<p>Sign in to Google with the account you want to display. Name your project <b>Luma TV</b>, click <b>Create</b>, then select it. Keep that project selected for the next steps.</p>
+<a target="_blank" rel="noreferrer" href="https://console.cloud.google.com/projectcreate">Open Google Cloud ↗</a>
+<p>Already have a Google Desktop app file? <button type="button" id="skipGuide">Skip to sign-in</button></p></div>
+<div class="guideStep"><h3>Enable the services</h3>
+<p>Enable Gmail, Calendar and Tasks in the same project. Open each link, check the project name at the top, and click <b>Enable</b>. If you see Manage, it’s already enabled.</p>
+<a target="_blank" rel="noreferrer" href="https://console.cloud.google.com/apis/library/gmail.googleapis.com">Gmail API ↗</a>
+<p>Repeat for Calendar and Tasks.</p>
+<a target="_blank" rel="noreferrer" href="https://console.cloud.google.com/apis/library/tasks.googleapis.com">Tasks API ↗</a> <a target="_blank" rel="noreferrer" href="https://console.cloud.google.com/apis/library/calendar-json.googleapis.com">Calendar API ↗</a></div>
+<div class="guideStep"><h3>Tell Google who can sign in</h3>
+<p>Click <b>Get started</b> if prompted. Use <b>Luma TV</b> for the app name and your own email for support and contact. For a personal Gmail account choose <b>External</b>. Complete the setup.</p>
+<a target="_blank" rel="noreferrer" href="https://console.cloud.google.com/auth/branding">Open Google Auth Platform ↗</a>
+<p>Under <b>Audience → Test users → Add users</b>, add the same email you’ll sign in with. Save. Keep the project in testing for personal setup.</p>
+<a target="_blank" rel="noreferrer" href="https://console.cloud.google.com/auth/audience">Add yourself as a test user ↗</a></div>
+<div class="guideStep"><h3>Download the sign-in file</h3>
+<p>Click <b>Create client</b>. Choose <b>Desktop app</b> and enter <b>Luma PC</b> as the name. Click <b>Create</b>, then <b>Download JSON</b>. Save it in Downloads.</p>
+<a target="_blank" rel="noreferrer" href="https://console.cloud.google.com/auth/clients">Open Clients ↗</a>
+<p>Keep the file private. You’ll choose it on this PC in the next step.</p></div>
+<div class="guideStep"><h3>Connect your account</h3>
+<p>For read-only display access, choose the file and use Sign in with Google at the top. The custom connection below replaces the current permissions and can allow edits. For Gmail, Luma reads counts, sender headers and importance labels. It never reads the body or sends mail.</p>
+<div id="authFields"><input id="credentials" type="file" accept=".json" aria-label="Desktop OAuth JSON">
+<label><input type="checkbox" id="tasks"> Google Tasks · read and add</label>
+<label><input type="checkbox" id="mail"> Gmail · metadata only</label>
+<label><input type="checkbox" id="googleCalendar"> Calendar · owned events, allow moving</label>
+<p id="loginMessage" role="alert"></p><button type="button" id="connect">Connect selected services</button> <button type="button" id="disconnect">Disconnect Google</button>
+</div>
+<p>Review the Google permissions carefully. Continue only if this is your own project. Return here after signing in to check each connection.</p></div>
+<div class="row"><button type="button" id="stepBack">Back</button><button type="button" id="stepNext">Next step</button></div>
+</div>
+</details><label>VIP addresses, comma separated<input id="vip" autocomplete="off"></label>
+</details>
+<label>Travel minutes for events with a location · 0 disables<input type="number" min="0" max="240" id="travel"></label>
+
+<label>Weather city</label><div class="row"><input id="query" aria-label="City"><button type="button" id="find">Find</button></div>
+<select id="places" hidden aria-label="Matching locations"></select>
+<label>Google Calendar · read only<input id="feed" autocomplete="off" type="password" placeholder="Secret address in iCal format"></label>
+<p>In <a href="https://calendar.google.com/calendar/u/0/r/settings" target="_blank" rel="noreferrer">Google Calendar settings</a>, select your calendar, then Integrate calendar. Paste the secret iCal address here. It stays on this PC.</p>
+<label><input type="checkbox" id="hide"> Hide event titles</label>
+<label id="unlink"><input type="checkbox" id="remove"> Disconnect calendar</label>
+<label><input type="checkbox" id="revoke"> Unpair all TVs</label>
+<button class="primary">Save changes</button>
+</form>
+<form id="pairForm" hidden><p>On your PC, open Luma settings and select Pair TV. Enter the six-digit code below.</p><input id="code" readonly tabindex="-1" placeholder="······" autocomplete="one-time-code" pattern="[0-9]{6}" required inputmode="numeric" maxlength="6" aria-label="Pairing code"><div id="pad"></div></form>
+<div id="message" role="status"></div>
+</aside>
+<script src="/engine.js"></script><script src="/app.js"></script><script src="/tools.js"></script><script src="/scene.js"></script></body></html>

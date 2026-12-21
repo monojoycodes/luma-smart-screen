@@ -1,0 +1,283 @@
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#080f22;color:#fffaf5;font:1.46vw "Segoe UI",Arial,sans-serif}
+canvas,#shade,main{position:fixed;top:0;left:0;width:100%;height:100%}
+#shade{background:linear-gradient(0deg,#030916de,transparent 38%,transparent 77%,#04102666),linear-gradient(90deg,#060d23a8,transparent 80%)}
+header,footer,.brand,.row,.clock,#weather{display:flex;align-items:center}
+header,footer{position:absolute;left:5.6%;right:5.6%;justify-content:space-between}
+header{top:6.5%}footer{bottom:6.5%;border-top:1px solid #ffffff42;padding-top:1.45vw}
+.brand{font-size:1.3vw;letter-spacing:.33em;font-weight:600}
+i{width:2.75vw;height:2.75vw;border-radius:50%;background:radial-gradient(circle at 32% 25%,white,#ffdbb8 18%,#f399ae 41%,#9381fb 65%,#91ecff);box-shadow:0 0 1.7vw #ffc5e888,inset -.25vw -.25vw .5vw #cfffff;animation:pulse 6s ease-in-out infinite;margin-right:1.1vw}
+@keyframes pulse{50%{transform:scale(.87);box-shadow:0 0 2vw #adafff}}
+button,input,select{font:inherit;color:inherit;background:none;border:1px solid transparent;border-radius:1vw;cursor:pointer;text-align:left;padding:.7vw}
+button:hover,button:focus,input:focus,select:focus{outline:2px solid #fff9;background:#ffffff14}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;width:1.95vw}
+#settings,#expand{margin-left:1.7vw;border-radius:50%;border-color:#ffffff47}
+#degrees{font-size:3.35vw;letter-spacing:-.05em;margin-right:1.15vw;font-weight:300}
+small{display:block;color:#fffe;font-size:1.25vw}b{font-weight:500}
+section{position:absolute;left:5.6%;top:30%;text-shadow:0 .2vw 1vw #11213433}
+h1{font:normal 4.25vw Georgia,serif;letter-spacing:-.04em;margin:0}
+.clock{align-items:baseline;margin:.7vw 0 1vw -.36vw}
+time{font:200 10vw/1.05 "Segoe UI Light","Segoe UI",sans-serif;letter-spacing:-.06em}
+#meridian{font-size:1.7vw;margin-left:1.2vw}
+#date{font-size:1.86vw;letter-spacing:.015em}
+footer button{min-width:0}footer button:first-child{width:34%;margin-left:-.7vw}#outlook{width:33%}#status{width:22%}
+footer label{display:block;font-size:1.02vw;text-transform:uppercase;font-weight:600;letter-spacing:.17em;color:#ffdabc;margin-bottom:.55vw;cursor:pointer}
+strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:400;font-size:1.56vw}
+em{display:inline-block;width:.57vw;height:.57vw;border-radius:50%;margin-right:.7vw;background:#ffba77}
+em.live{background:#86eed2;box-shadow:0 0 .8vw #7cefc366}
+aside{position:fixed;right:3vw;top:4vh;width:41vw;max-height:92vh;overflow:auto;background:#0c162cf7;border:1px solid #ffffff38;border-radius:2vw;padding:2.2vw;box-shadow:0 1vw 6vw #0006}
+aside .row{justify-content:space-between}h2{font:normal 2.7vw Georgia;margin:0}
+#close{font-size:2vw;padding:.2vw .8vw}
+p,aside label,aside small{font-size:1.22vw;line-height:1.5;color:#d6def0;display:block;margin:.85vw 0}
+aside button,select,input{background:#243451;padding:.65vw 1vw;font-size:1.34vw;border-radius:.6vw}
+input:not([type=checkbox]),select{width:100%;display:block;margin:.4vw 0;cursor:text}
+input[type=checkbox]{width:1.1vw;height:1.1vw;vertical-align:middle}
+#find{margin-left:.6vw}.primary{background:#ffdfc8;color:#151831;margin-top:.8vw}.primary:hover,.primary:focus{background:white}
+#message{color:#ffccac;margin-top:.65vw}a{color:#a6e1ff}
+.entry{padding:1vw 0;border-bottom:1px solid #ffffff21;overflow-wrap:anywhere}.entry small{margin:.15vw 0;color:#ffd8b3}
+#pairInfo{white-space:pre-line;color:#ffdbbc}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){i{animation:none}}
+@media(max-aspect-ratio: 1/1){aside{width:94vw;padding:5vw}aside,aside label,aside button,aside small,aside p,input,select,#close{font-size:4vw}h2{font-size:6vw}input[type=checkbox]{width:4vw;height:4vw}}
+main{transition:transform 10s ease,filter 4s ease}
+section{transition:top 2s ease}
+#shade{background:linear-gradient(0deg,#030916ed,transparent 42%,transparent 72%,#0410268c),linear-gradient(90deg,#060d23a8,transparent 85%)}
+#settings,#expand{transition:opacity .65s}
+#settings{position:absolute;right:-4.6vw}
+#expand{position:absolute;right:1.25vw;bottom:7%}
+.idle #settings,.idle #expand{opacity:0;pointer-events:none}
+.idle main button:hover,.idle main button:focus{background:none;outline:none}
+footer{justify-content:flex-start;gap:2.2vw;padding-top:1.2vw}
+footer button:first-child,#outlook,#status{width:auto;flex:1;max-width:42vw}
+footer button+button{border-left:1px solid #ffffff40;border-radius:0;padding-left:2.6vw}
+footer label{font-size:1.38vw;color:#ffdfbd;letter-spacing:.115em}
+footer strong{font-size:1.98vw}
+footer:has(button:first-child[hidden]){border:0}
+#stale{margin-top:.7vw;color:#ffdfbf}
+#conditions{font-size:1.5vw}
+#city{font-size:1.65vw}
+#tools{margin-top:1vw}summary{cursor:pointer;padding:.8vw 0;color:#ffd6b8}
+.dim canvas{opacity:.43}.dim main{filter:brightness(.56)}
+canvas{transition:opacity 4s}
+[data-view=night] #greeting,[data-view=away] #greeting,[data-view=away] #weather,[data-view=away] footer,[data-view=away] .brand,[data-view=away] #date,[data-view=away] #stale{display:none}
+[data-view=night] section{top:36%}
+[data-view=away] section{top:38%;width:88.8%;text-align:center}
+[data-view=away] .clock{justify-content:center}
+[data-view=alert] footer{border-color:#ffcb99}
+[data-view=alert] footer button:first-child{background:#ffffff14;padding-left:1.4vw}
+[data-view=morning] section{top:27%}
+[data-view=evening] footer label{color:#ffd3ba}
+[data-view=evening] section{top:32%}
+@media(prefers-reduced-motion:reduce){main,section,canvas{transition:none}}
+body:not(.idle) main{transition:filter 4s ease}
+/* The display has its own motion layer. Panels stay stationary. */
+#shade{background:linear-gradient(0deg,#050814ad,transparent 32%,transparent 78%,#08071647)}
+header{top:5.5%}
+#brand .mark{width:2.65vw;margin-right:1vw}
+#brand{font-size:1.25vw;letter-spacing:.29em}
+#miniTime{font-size:2.25vw;font-weight:300;letter-spacing:-.03em}
+body[data-page=home] #miniTime,body:not([data-page=home]) #weather,body:not([data-page=home]) #home,body[data-page=home] #story,body:not([data-page=home]) footer,#date{display:none}
+body[data-page=home] #home{top:28%;left:6.3%}
+#home h1{font:italic 4.25vw Georgia,serif;letter-spacing:-.045em}
+#home time{font:200 12vw/.99 "Segoe UI Light","Segoe UI",Arial,sans-serif;letter-spacing:-.07em}
+#home .clock{margin:1.25vw 0 1.65vw -.48vw}
+#meridian{font-size:1.8vw;letter-spacing:.08em}
+#subline,#caption{font-size:2.02vw;line-height:1.35;letter-spacing:.005em;transition:opacity .45s,transform .55s cubic-bezier(.2,.6,.2,1)}
+#subline.switching,#caption.switching{opacity:0;transform:translateY(-.95vw)}
+#stale{position:absolute;right:6%;top:16%;font-size:1.27vw}
+footer{border:0;bottom:6%;left:6.3%;padding:0;gap:3.8vw;justify-content:flex-start}
+footer button:first-child,#outlook,#status{flex:0 1 auto;width:auto;max-width:36vw;padding-left:0;border:0}
+footer button:first-child{margin:0}
+footer label{font-size:1.28vw;letter-spacing:.135em;color:#ffe3c6}
+footer strong{font-size:1.84vw}
+#story{position:absolute;top:48%;left:6.3%;transform:translateY(-50%);max-width:88%;text-shadow:0 2px 22px #0e102a22}
+#kicker{font-size:1.65vw;text-transform:uppercase;font-weight:500;letter-spacing:.22em}
+#headline{font:200 15vw/1.04 "Segoe UI Light","Segoe UI",sans-serif;letter-spacing:-.065em;margin:.65vw 0 1.4vw -.6vw}
+[data-page=weather] #headline{font-size:17vw}
+[data-page=weather] #caption{font:italic 4.1vw/1.25 Georgia;letter-spacing:-.04em}
+#forecast{position:absolute;left:6.3%;bottom:8%;font-size:1.9vw;white-space:pre}
+[data-page=solar] #story{left:0;width:100%;max-width:100%;text-align:center;top:43%}
+[data-page=solar] #headline{font:italic 8.2vw/1.16 Georgia,serif;letter-spacing:-.048em;margin:1vw 0}
+[data-page=solar] #kicker{letter-spacing:.38em}
+[data-page=brief] #story{width:72%}
+[data-page=brief] #headline{font:normal 6.1vw/1.1 Georgia;letter-spacing:-.04em;margin:1.8vw 0;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+[data-page=brief] #caption{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#notice{position:absolute;bottom:6%;right:6.3%;max-width:50vw;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;font-size:1.8vw}
+#notice:not(:empty){background:#100f1bae;padding:.75vw 1.6vw;border-radius:3vw}
+body:has(#notice:not(:empty)) #forecast{display:none}
+nav{position:absolute;left:50%;bottom:1%;transform:translateX(-50%);display:flex;align-items:center;gap:1vw;transition:opacity .6s;font-size:1.4vw}
+nav button{font-size:2.3vw;padding:.2vw .85vw;line-height:1.05}
+#dots{letter-spacing:.21em}
+.idle nav{opacity:0;pointer-events:none}
+[data-view=night] #subline,[data-view=away] #subline{display:none}
+body[data-view=away] #home{top:37%}
+.leaving .page,.leaving footer,.leaving #forecast,.leaving #miniTime,.leaving #weather{animation:exitText .68s ease forwards}
+.arriving #kicker,.arriving h1,.arriving .clock,.arriving #headline,.arriving #subline,.arriving #caption,.arriving #forecast,.arriving footer{animation:enterText 1.05s cubic-bezier(.18,.75,.2,1) both}
+.arriving #headline,.arriving .clock{animation-delay:.12s}
+.arriving #subline,.arriving #caption{animation-delay:.25s}
+.arriving footer,.arriving #forecast{animation-delay:.38s}
+@keyframes enterText{from{opacity:0;translate:0 2vw;filter:blur(6px)}to{opacity:1;translate:0 0;filter:blur(0)}}
+@keyframes exitText{to{opacity:0;translate:0 -1.3vw;filter:blur(4px)}}
+@media(prefers-reduced-motion:reduce){body *{transition:none!important;animation:none!important}}
+[data-page=solar] #story{top:37%}
+[data-page=solar] #caption{text-shadow:0 1px 15px #31152777}
+[data-page=solar] #headline{margin:.6vw 0 1.1vw}
+body[data-view=night][data-page=home] #home{top:36%}
+body[data-view=away] #home{top:37%}
+/* Personalized typography */
+#home #greeting{height:5.5vw;line-height:5.5vw;white-space:nowrap;width:max-content}
+#home .clock{margin-top:.68vw}
+body:not([data-page=hello]) #welcome,[data-page=hello] #story{display:none}
+#welcome{position:absolute;top:49%;left:50%;width:94%;transform:translate(-50%,-50%);text-align:center;color:#fff6eb}
+#salute{font:300 4.45vw/1.2 "Segoe UI Light","Segoe UI",Arial,sans-serif;letter-spacing:-.035em}
+#salute span{display:inline-block}
+#signature{display:inline-block;white-space:nowrap;font:italic 13.6vw/1.12 Georgia,"Times New Roman",serif;letter-spacing:-.067em;padding-right:.08em;margin-top:.1vw;color:#fff1d7}
+.bloom #salute span,#greeting.bloom{animation:wordIn 1.25s cubic-bezier(.18,.78,.18,1) both}
+.bloom #signature{animation:signatureIn 1.55s .22s cubic-bezier(.16,.78,.2,1) both}
+#welcome.recede #salute span,#welcome.recede #signature,#home #greeting.recede{animation:wordOut .62s cubic-bezier(.4,0,.6,1) both}
+@keyframes wordIn{from{opacity:0;transform:translateY(.48em);filter:blur(7px)}to{opacity:1;transform:none;filter:none}}
+@keyframes signatureIn{from{opacity:0;transform:translateY(.21em) scale(.97);filter:blur(12px)}to{opacity:1;transform:none;filter:none}}
+@keyframes wordOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-.16em);filter:blur(7px)}}
+body[data-view=night][data-page=home] #home{top:30%}
+body[data-view=night] #home #greeting{display:block}
+body[data-view=away] #home #greeting{display:none}
+@media(prefers-reduced-motion:reduce){#home #greeting,#welcome *{animation:none!important}}
+#contextLine{font:400 2.25vw/1.32 "Segoe UI",sans-serif;margin:2vw auto 0;letter-spacing:-.015em;max-width:77vw;text-wrap:balance;text-shadow:0 2px 10px #09061899}
+#contextLine,#subline{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+#subline{max-width:58vw;text-shadow:0 1px 10px #13101e}
+#welcome.bloom #contextLine{animation:wordIn 1.15s .47s both}
+#welcome.recede #contextLine{animation:wordOut .56s both}
+#welcome #signature{line-height:1.08}
+#welcome #salute{font-size:3.95vw}
+body[data-view=away] #subline,body[data-view=night] #subline{display:none}
+#tvManager{padding:1vw;background:#ffffff0d;border-radius:1vw;margin-bottom:1vw}
+#tvCount{font-size:1.2vw;color:#a6e6d7}
+#tvAddress{font-size:1.7vw;user-select:all}
+#pinDigits{font:500 3.5vw/1.1 "Segoe UI";letter-spacing:.23em;color:#ffddb8}
+#push,#pairTV{background:#fdd5b9;color:#25162a}
+#push:focus,#pairTV:focus{outline:3px solid #fff}
+#panel[data-panel=pair]{top:50%;right:50%;transform:translate(50%,-50%);width:44vw;padding:1.7vw 3.5vw;text-align:center}
+#panel[data-panel=pair] .row{justify-content:center}
+#pairForm p{font-size:1.48vw;line-height:1.25}
+#code{background:none;text-align:center;letter-spacing:.36em;font-size:3.3vw;text-indent:.36em;padding:0}
+#pad{display:grid;grid-template-columns:repeat(3,1fr);gap:.72vw;margin-top:1vw}
+#pad button,#remoteMenu button{font-size:2.05vw;text-align:center;padding:.76vw;border-radius:.8vw}
+#remoteMenu button{display:block;width:100%;margin:1vw 0;text-align:left;padding:1.1vw 1.6vw}
+#pad button:focus,#remoteMenu button:focus,#panel[data-panel=remote] button:hover{background:#ffdbbd;color:#21182a;outline:3px solid white;outline-offset:2px}
+#panel[data-panel=pair] #message{font-size:1.4vw}
+#panel[data-panel=weather] .entry,#panel[data-panel=brief] .entry{font-size:2vw}
+#panel[data-panel=weather] small,#panel[data-panel=brief] small{font-size:1.6vw}
+@media(prefers-reduced-motion:reduce){#welcome #contextLine{animation:none!important}}
+body:not([data-page=quotes]) #quotation,[data-page=quotes] #story{display:none}
+#quotation{position:absolute;left:7%;top:47%;transform:translateY(-50%);width:86%;font-size:5.3vw;line-height:1.2;letter-spacing:-.04em;transition:opacity .65s ease,filter .65s ease}
+#quoteTop{font-family:"Segoe UI Light","Segoe UI",sans-serif;font-weight:200}
+#quoteBottom{font:italic 1.09em/1.23 Georgia;color:#ffdeb8;margin-top:.25em}
+#quotation.fading{opacity:0;filter:blur(5px)}
+#quotesMenu button{display:block;width:100%;text-align:left;font-size:1.85vw;margin:.75vw 0;padding:1vw}
+#quotesMenu button:focus{outline:3px solid white;background:#ffd9b8;color:#261b29}
+#panel[data-panel=remote] #remoteMenu button{font-size:1.9vw;margin:.75vw 0;padding:.8vw 1vw}
+@media(prefers-reduced-motion:reduce){#quotation{transition:none}}
+select{color-scheme:dark;background:#20314c;color:#fff;cursor:pointer}
+select option{color:white;background-color:#132440}
+select:focus{background:#20314c;outline:2px solid #ffdfb8}
+select option:checked{color:#0b1528;background:#ffdfb8}
+#modeHint,#syncInfo{color:#ffdbbd}
+#modeMenu{display:grid;grid-template-columns:1fr 1fr;gap:.72vw;margin-top:1vw}
+#modeMenu button{font-size:1.6vw;min-height:4vw}
+#modeMenu button:focus{background:#ffdfb8;color:#10182b;outline:3px solid white}
+#modeMenu button:last-child{grid-column:span 2}
+#panel[data-panel=remote] #remoteMenu button{font-size:1.75vw;margin:.5vw 0}
+#googleShortcut{width:100%;margin-bottom:.75vw}
+#loginMessage{color:#ffcf98}
+#googleSetup{scroll-margin-top:2vw}
+#serviceStatus{font-size:1.25vw;line-height:1.6;background:#ffffff0e;border-radius:.7vw;padding:1vw}
+#modeLine:empty{display:none}
+#modeLine{font-size:2vw;letter-spacing:.04em;color:#ffdfb8}
+[data-preset=art] #screen>:not(header):not(#expand):not(nav),[data-preset=art] #brand,[data-preset=art] #weather,[data-preset=art] #miniTime{display:none!important}
+[data-preset=art] #shade{opacity:.25}
+[data-preset=night] canvas{opacity:.1}
+[data-preset=night] #home #greeting,[data-preset=night] footer,[data-preset=night] #brand,[data-preset=night] #weather,[data-preset=focus] #subline,[data-preset=focus] #brand,[data-preset=focus] #weather,[data-preset=focus] #home #greeting{display:none!important}
+[data-preset=night] #home,[data-preset=focus] #home{width:88%;text-align:center;top:34%!important;color:#ffdfbb}
+[data-preset=focus] .clock,[data-preset=night] .clock{justify-content:center}
+[data-preset=focus] #shade{background:#06091db5}
+[data-preset=focus] footer{justify-content:center}
+[data-preset=focus] #home time{font-size:13vw}
+[data-preset=desk] #home #greeting{font-size:3.4vw!important}
+[data-preset=desk] #home time{font-size:10vw}
+[data-preset=wind] canvas{opacity:.64}
+@media(max-aspect-ratio:1/1){#serviceStatus,#tvCount,#tvAddress{font-size:3.5vw}#pinDigits{font-size:7vw}}
+#walkthrough{margin:1vw 0;background:#ffffff0a;border-radius:1vw;padding:1.3vw;scroll-margin-top:1.4vw}
+#walkthrough h3{font:normal 2vw Georgia;margin:.85vw 0}
+#walkthrough b{color:white;font-weight:600}
+#walkthrough a{display:inline-block;padding:.55vw .7vw;margin:.2vw 0;background:#29405a;color:#d8f5ff;border-radius:.55vw;text-decoration:none}
+#stepLabel{color:#ffcda8;letter-spacing:.13em;font-size:1vw}
+#stepNext,#connect{color:#211329;background:#ffdec1}
+#stepBack:disabled{opacity:.4}
+#googleSetup #serviceStatus{font-size:1.13vw}
+#walkthrough #skipGuide{padding:.3vw .6vw}
+#walkthrough .row{margin-top:1vw}
+#walkthrough input[type=file]{font-size:1.1vw}
+#walkthrough p{font-size:1.25vw}
+@media(max-aspect-ratio:1/1){#walkthrough h3{font-size:5vw}#walkthrough p,#stepLabel,#walkthrough input[type=file],#googleSetup #serviceStatus{font-size:3.6vw}}
+
+#appsShortcut{background:#ffdeb9;color:#172035;width:100%;margin:0 0 .65vw}
+#simpleApps{padding:1.3vw;background:#14233b;border-radius:1vw;scroll-margin-top:2vw;margin-top:1vw}
+#simpleApps h3{font:normal 2.05vw Georgia;margin:.2vw 0}
+#simpleApps details{border-top:1px solid #ffffff28;padding:.38vw 0}
+#simpleApps button{margin-top:.6vw}
+#simpleApps a{color:#b3eaff}
+#simpleApps #calResult,#simpleApps #inboxResult{color:#ffcdab}
+#simpleApps p{font-size:1.24vw}
+#simpleApps input{padding:.85vw}
+@media(max-aspect-ratio:1/1){#simpleApps h3{font-size:5vw}#simpleApps p{font-size:3.7vw}}
+
+#googleShortcut,#unified{background:#fff8eb;color:#13203a;text-align:center;font-weight:600;width:100%;margin-bottom:.55vw}
+#appsShortcut{background:#243451;color:#fff;text-align:center}
+#clientSetup{padding:1vw;margin-bottom:1vw;border-radius:1vw;background:#182945}
+#clientSetup button{margin-top:.6vw;font-size:1.2vw}
+#oneClient{font-size:1.2vw}
+#singleStatus{color:#ffddb6}
+#googleSetup #disconnect{margin-top:.6vw}
+
+/* Big targets for TVs whose arrows control the browser cursor. */
+.television #screen{cursor:pointer}
+.television #panel[data-panel=remote]{width:53vw;top:50%;transform:translateY(-50%);padding:2.4vw}
+.television #remoteMenu:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:1vw;margin-top:1.55vw}
+.television #panel[data-panel=remote] #remoteMenu button{font-size:1.84vw;min-height:5vw;margin:0;padding:1vw 1.35vw}
+.television #exitTV{grid-column:1/-1;text-align:center}
+.television #close{font-size:3vw;min-width:5vw;min-height:4.6vw;text-align:center}
+.television #tvBack{display:block;font-size:1.85vw;margin:.8vw 0 1.25vw;width:100%;min-height:4.4vw}
+.television #panel button:hover{background:#ffddbc;color:#1b1731;outline:3px solid white;outline-offset:2px}
+.television #panel button:focus:not(:hover){outline:2px solid #ffddbc}
+#pad button:hover{outline:3px solid white;outline-offset:2px;background:#ffddbc;color:#1b1731}
+.television #modeMenu button{min-height:5.1vw;font-size:1.65vw}
+.television #panel[data-panel=modes]{width:50vw}
+.television #panel[data-panel=weather] #tvBack{position:sticky;top:0;z-index:2}
+.television.idle #screen{cursor:none}
+body:not([data-page=agenda]) #agenda,[data-page=agenda] #story,[data-page=agenda] #stale{display:none}
+#agenda{position:absolute;top:17%;left:6%;right:6%;bottom:6%}
+#agendaDate{font-size:1.4vw;letter-spacing:.14em;text-transform:uppercase;color:#f1cdaa}
+.agendaCols{display:grid;grid-template-columns:1fr 1fr;gap:6vw;margin-top:1.15vw}
+.agendaCols>div{min-width:0}
+.agendaTitle{font:italic 3.65vw/1.2 Georgia,serif;display:flex;justify-content:space-between;align-items:center}
+.agendaTitle button,.agendaBar button{font:400 1.38vw "Segoe UI",sans-serif;border:1px solid #fff5;padding:.52vw 1.2vw;background:#ffffff0d;border-radius:3vw}
+#agenda ul{padding:0;margin:1.1vw 0;list-style:none}
+#agenda li{border-top:1px solid #ffffff38;padding:.7vw 0;line-height:1.25}
+#agenda li small{color:#a4e0df;font-size:1.37vw;letter-spacing:.025em;line-height:1.35}
+#agendaTasks li small{color:#ffccaa}
+#agenda li div{font-size:2.04vw;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.agendaBar{display:flex;gap:1vw;align-items:center;position:absolute;bottom:0;width:100%}
+#agendaPrivacy{margin-right:auto;color:#c9d4e7;font-size:1.36vw}
+.agendaEmpty{font-size:1.8vw;color:#d1dae4;border-top:1px solid #ffffff38;padding:1vw 0}
+#agenda button:hover,#agenda button:focus{background:#fff0da;color:#141c2f}
+.arriving #agenda{animation:enterText 1.2s ease both}
+.television #panel[data-panel=remote] #remoteMenu #exitTV{grid-column:auto}
+#memory{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+body[data-page=photos] #story{display:none}
+@media(max-aspect-ratio:1/1){#agenda{top:14%}.agendaCols{grid-template-columns:1fr;gap:2vw}#agenda li div{font-size:3.3vw}#agenda li small,#agendaDate,.agendaBar button{font-size:2.4vw}}
+#setupLink{display:block;padding:.8em 0;color:#ffe1ca;font-weight:600}
+#memory[hidden]{display:none}
+#memory{object-fit:contain;background:#090d17}
+body[data-page=photos] #screen{transform:none!important}
+body[data-page=photos] header{filter:drop-shadow(0 1px 5px #000)}
+body[data-page=photos] footer{display:none}
+#clientSetup,#credentials{display:none!important}

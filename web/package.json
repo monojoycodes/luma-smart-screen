@@ -1,0 +1,15 @@
+{
+  "dependencies": {
+    "ical.js": "^2.2.1",
+    "imapflow": "^2.15.1",
+    "qrcode": "^1.5.4"
+  },
+  "name": "luma-smart-screen",
+  "private": true,
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
