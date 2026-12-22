@@ -1,6 +1,6 @@
 # Luma Smart Screen
 
-**[Download Luma for Windows x64](https://raw.githubusercontent.com/monojoycodes/luma-smart-screen/main/Luma.zip)** — Extract All, then open **Start Luma.cmd**. No Node.js installation needed. [Windows guide](windows/README.md)
+**[Download Luma for Windows x64 with screen saver](https://raw.githubusercontent.com/monojoycodes/luma-smart-screen/main/Luma.zip?v=saver1)** · [Installation](#windows-screen-saver) · [SHA-256](Luma.zip.sha256)
 
 **[Download Luma TV APK · v0.1](https://raw.githubusercontent.com/monojoycodes/luma-smart-screen/main/tv.apk)** — Android TV and Google TV 8+. Open the link in Downloader on your TV stick. This is a locally signed test build.
 
@@ -16,14 +16,27 @@ Luma turns a spare phone, a desktop browser or an Android TV into a quiet, perso
 
 | Platform | What you get | What you need |
 | --- | --- | --- |
-| [Windows portable](windows/) | The web host in an app window with the runtime included | Windows x64 and a browser |
+| [Windows](windows/) | Native idle screen saver, settings app, lock-screen picture and bundled web host | Windows x64, .NET Framework 4.8 and WebView2 Runtime |
 | [Web](web/) | The original display, setup wizard, device pairing and optional Google connections | Node.js 22+ and a modern browser |
 | [Android phone](android/) | Native Kotlin and Canvas, black OLED outlines, full colour, manual display and charging screensaver | Android 8+ |
 | [Android TV](android-tv/) | The web artwork in a TV app with remote controls, standalone weather and a screensaver service | Android TV or Google TV 8+ with a working Android System WebView |
 
 Both Android apps can run without the PC. Pairing adds the PC’s shared data and preferences. Photos are currently disabled in setup.
 
+## Windows screen saver
+
+1. [Download the Windows ZIP](https://raw.githubusercontent.com/monojoycodes/luma-smart-screen/main/Luma.zip?v=saver1) and choose **Extract All**. Keep the extracted Luma folder in a permanent location.
+2. Open **Luma Settings.exe** and select **Preview Luma**. Move the mouse or press a key to return.
+3. Set the idle time, for example **2 minutes**, and select **Turn on**. Choose a time shorter than your display and sleep timeouts.
+4. For sign-in on resume, open **Windows settings**, check **On resume, display logon screen** and apply.
+
+**Win + L** opens the protected Windows lock screen. Use **Luma Sunset.jpg** as its static background. The live animation starts on idle. Select **Turn off** before moving or removing the folder.
+
+For personalisation and TV pairing, run **Start Luma.cmd**. Node.js is bundled. See the [Windows guide](windows/README.md) for setup, updates and troubleshooting. The Windows build is unsigned.
+
 ## Quick start
+
+To run the web host from source, follow these steps. Windows ZIP users can skip this section.
 
 Install [Node.js](https://nodejs.org/) and Git. Run these commands on the computer that will host the display.
 
@@ -64,6 +77,6 @@ Luma is a local, single-household project. The desktop host stores settings, pai
 
 Google access requires a one-time [host configuration](web/README.md#optional-google-setup). Users choose what to share. Hiding a source in Luma does not revoke permissions already granted at Google. Review the display before using it in a shared room.
 
-The Android build scripts produce locally signed test packages. The TV test APK and portable Windows ZIP are included. Signing keys are excluded. Physical-device testing is still needed for vendor-specific screensaver and fullscreen behaviour.
+The Android build scripts produce locally signed test packages. The TV test APK and Windows ZIP with screen saver are included. Signing keys are excluded. Physical-device testing is still needed for vendor-specific screensaver and fullscreen behaviour.
 
 Luma is an independent project and has no affiliation with Amazon or Echo Show.

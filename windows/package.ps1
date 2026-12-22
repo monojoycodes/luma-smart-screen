@@ -1,4 +1,4 @@
-param([string]$RuntimeArchive)
+param([string]$RuntimeArchive,[string]$WebViewArchive)
 $ErrorActionPreference='Stop'
 $repo=Split-Path $PSScriptRoot
 $stage=Join-Path ([IO.Path]::GetTempPath()) ("luma-"+[guid]::NewGuid())
@@ -16,6 +16,24 @@ try{
     [IO.Compression.ZipFileExtensions]::ExtractToFile($archive.GetEntry("$runtime/$file"),"$app/runtime/$file")
   }
 }finally{$archive.Dispose()}
+$version='1.0.3405.78'
+if(!$WebViewArchive){
+  $WebViewArchive="$stage/webview.zip"
+  Invoke-WebRequest "https://api.nuget.org/v3-flatcontainer/microsoft.web.webview2/$version/microsoft.web.webview2.$version.nupkg" -OutFile $WebViewArchive
+}
+if((Get-FileHash $WebViewArchive).Hash -ne 'D035807B2AABA871E8C014759626F566E96934E6CE6F0587056EE81D5228C373'){throw 'WebView2 checksum mismatch'}
+$archive=[IO.Compression.ZipFile]::OpenRead((Resolve-Path $WebViewArchive).Path)
+try{
+  foreach($file in 'lib/net462/Microsoft.Web.WebView2.Core.dll','lib/net462/Microsoft.Web.WebView2.WinForms.dll','runtimes/win-x64/native/WebView2Loader.dll','LICENSE.txt','NOTICE.txt'){
+    $name=Split-Path $file -Leaf
+    if($name.EndsWith('.txt')){$name='WebView2-'+$name}
+    [IO.Compression.ZipFileExtensions]::ExtractToFile($archive.GetEntry($file),"$stage/Luma/$name")
+  }
+}finally{$archive.Dispose()}
+Copy-Item "$PSScriptRoot/Luma Sunset.jpg" "$stage/Luma"
+New-Item -ItemType Directory "$stage/Luma/source" | Out-Null
+Copy-Item "$PSScriptRoot/source/Luma.cs","$PSScriptRoot/source/build.ps1" "$stage/Luma/source"
+& "$stage/Luma/source/build.ps1"
 foreach($file in 'public','node_modules','calendar.mjs','google.mjs','inbox.mjs','server.mjs','setup.mjs','package.json','package-lock.json'){
   Copy-Item -LiteralPath "$repo/web/$file" -Destination $app -Recurse
 }
