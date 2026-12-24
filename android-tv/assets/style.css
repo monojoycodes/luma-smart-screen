@@ -283,3 +283,18 @@ body[data-page=photos] footer{display:none}
 #clientSetup,#credentials{display:none!important}
 
 .television #expand,.television #settings,.television #backPage,.television #nextPage{display:none!important}
+
+/* Play uses the same story surface and remote as the other ambient slides. */
+body[data-page=play] #story{width:60vw;top:49%;text-wrap:balance}
+body[data-page=play] #kicker{font-size:1.5vw;letter-spacing:.24em;color:#ffdaac}
+body[data-page=play] #headline{font:400 4.5vw/1.09 Georgia,serif;letter-spacing:-.035em;margin:1.7vw 0 1.8vw -.16vw;color:#fff5e8}
+body[data-game="Letter shuffle"][data-page=play] #headline{font:200 7vw/1.08 "Segoe UI Light",sans-serif;letter-spacing:.17em}
+body[data-page=play] #caption{font:italic 3vw/1.18 Georgia;color:#ffdaae;min-height:1.2em}
+body[data-page=play] #forecast{font-size:1.45vw;color:#e3d9de}
+body[data-page=play].answered #caption{animation:enterText .85s ease both;color:#a7f8e2}
+body[data-page=play] #screen{cursor:pointer}
+body[data-page=play].idle #screen{cursor:none}
+#quotesMenu .playControl{color:#b3efdd}
+#quotesMenu .playControl:focus{color:#181425}
+@media(prefers-reduced-motion:reduce){body[data-page=play].answered #caption{animation:none}}
+

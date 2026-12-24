@@ -37,26 +37,139 @@ var sayings={
  ['Take the long way','through a good question.']
  ]
 };
+// All decks contain original copy or puzzle data. Save only item numbers and time buckets.
+var spark=(function(){
+ var storeKey='luma.variety.1',memory={};
+ try{memory=JSON.parse(localStorage.getItem(storeKey))||{}}catch(e){}
+ function save(){try{localStorage.setItem(storeKey,JSON.stringify(memory))}catch(e){}}
+ function pick(key,items){
+  var deck=memory[key];
+  if(!deck||deck.size!==items.length)deck=memory[key]={size:items.length,left:[],last:-1};
+  if(!deck.left.length){
+   deck.left=items.map(function(_,i){return i});
+   for(var i=items.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),v=deck.left[j];deck.left[j]=deck.left[i];deck.left[i]=v}
+   if(items.length>1&&deck.left[0]===deck.last)deck.left.push(deck.left.shift())
+  }
+  deck.last=deck.left.shift();save();return items[deck.last]
+ }
+ function rows(lines){return lines.map(function(x){return x.split('|')})}
+ sayings.calm=sayings.calm.concat(rows([
+ 'A cup goes cold.|A conversation gets good.','The long way home|has better windows.','An empty chair in the sun|is practically an invitation.','The rain stopped.|The leaves kept going.','Leave one evening|without a plan.','At the end of the street,|a whole sky.','Even the busiest station|has a last train.','The kettle can wait.|The rainbow won’t.','The minute before a song|belongs to the room.','Sit where the breeze|can find you.','Some days the good part|is the walk back.','Nobody schedules|the first firefly.','The balcony is small.|The view isn’t.','A shadow on the wall|is a sundial without numbers.','A mango tastes better|over the sink.','The dishes can soak.|Go see the moon.','Some evenings arrive|one window at a time.','There’s a quiet seat|somewhere in this hour.'
+ ]));
+ sayings.focus=sayings.focus.concat(rows([
+ 'The cursor is patient.|Write the awkward version.','One fewer tab.|One clearer thought.','Name the problem|in seven words.','Before the big plan,|a small experiment.','The second page|needs a first page.','A question in the margin|can save a chapter.','If the list feels endless,|give it an ending.','Test the smallest part|that could prove you wrong.','Draw it badly.|Then explain the drawing.','Let the easy win|pay for a hard start.','Put the phone down|for the length of one song.','The draft can be untidy.|The idea needs room.','Call one thing finished|while it’s still daylight.','Give the next ten minutes|a single job.','Try the pencil|before the spreadsheet.','A useful pause starts|with a saved file.','What would count as done|before your next cup of tea?','Leave a note|for tomorrow’s first minute.'
+ ]));
+ sayings.curiosity=sayings.curiosity.concat(rows([
+ 'Every shortcut hides|a street you’ve never seen.','What would a map|of your favourite sounds show?','The ceiling fan has seen|every version of this room.','A window at night|switches sides.','Turn the map upside down.|Notice what gets bigger.','There’s a first time|for the second opinion.','Give an ordinary object|a wildly wrong job title.','Who named the street|you know by heart?','A tiny typo can invent|an excellent planet.','Ask someone about|their oldest bookmark.','Somebody once had to|invent the umbrella handle.','Every recipe contains|a small family argument.','Imagine the room|from a sparrow’s height.','Which colour needs|a better name?','The most interesting door|is often marked Staff Only.','A train window turns|a field into a film.','How many hands made|the chair you’re sitting on?','The back of a photograph|sometimes tells the story.'
+ ]));
+ var prompts=rows([
+ 'Quick question|Which snack is impossible to eat quietly?','Hear me out|Your fridge gets one line of dialogue. What does it say?','A tiny mystery|What disappeared from your house and was never found?','Roll credits|Who’s playing you in the film of today?','Name that tune|What song would give your walk to the kitchen more drama?','A local legend|Which street food deserves its own public holiday?','Plot twist|Your last photo is the cover of your autobiography. Title?','A small rebellion|What breakfast food makes an excellent dinner?','Sound check|What’s the furthest sound you can hear from here?','Choose wisely|You get one unlimited refill for life. What’s in the glass?','Be honest|Which app would be the most annoying flatmate?','Look around|Which thing in this room would survive a hundred years?','Time travel|Which smell takes you straight back to primary school?','No wrong answers|What is the correct number of biscuits for one cup of chai?','One for the group|Who here would be the worst person to share a secret with?','Casting call|Which animal would make a surprisingly competent mayor?','Small victories|What used to feel difficult that you barely think about now?','Try this|Name three things that are better on the second day.','Three words|How would you explain a traffic jam to someone from the Moon?','A quick vote|Does the corner piece of a brownie win or lose?','Imagine this|You can borrow one skill from a friend. Whose do you pick?','Take your pick|An extra hour today, or one hour back from last year?','You’re the DJ|Which song gets the whole room singing by the second line?','A little nostalgia|Which game did you play until someone called you in for dinner?','House rules|What’s the most ridiculous rule you’d introduce as landlord?','Dinner plans|One fictional place can deliver food here. Where are you ordering from?','A tiny challenge|Find something in the room that has travelled further than you.','Good question|What’s something you could give a ten-minute talk about right now?','Quick sketch|Could you draw your childhood bedroom from memory?','Pick a side|A window seat on a train or the front seat on a bus?','An odd thought|Which household appliance would win a talent show?','Just curious|If your week were a cricket match, what would the commentator say?','Picture this|What would you put on a postcard from your neighbourhood?','Time capsule|Which ordinary thing from today will look bizarre in thirty years?','A free ticket|Where would you go if the journey took just ten seconds?','Two minutes|Could you list ten things that make a better sound in the rain?','Remember when|What was the first thing you saved up to buy?','One little upgrade|What would make this room ten percent more fun?','For the record|What’s a very small hill you’re willing to die on?','Your turn|Give today a completely unnecessary sequel title.'
+ ]);
+ var scenes=['a monsoon train ride','a rooftop cricket match','a power cut at midnight','your first day of school','a wedding with no music','a road trip with no map','a Sunday market','a town with only one street','a summer without fans','the world’s last video store','the busiest tea stall in town','an airport at 3 AM','a neighbourhood full of cats','a café with no clocks','a city built on boats','a library after closing'];
+ var sparks=[];
+ scenes.forEach(function(scene,i){
+  sparks.push(['Soundtrack time','What song belongs in a film about '+scene+'?']);
+  sparks.push(['One shot','You have one photo to capture '+scene+'. What’s in the frame?']);
+  sparks.push(['Story starter','Give me the first line of a mystery set in '+scene+'.']);
+  sparks.push(['A postcard','Describe '+scene+' in exactly five words.']);
+ });
+ var pairs=rows([
+ 'What gets shorter the longer it works?|A pencil. A candle works too.','What has keys, space and an escape, but no door?|A keyboard.','I travel around the world while staying in a corner. What am I?|A stamp on an envelope.','Which five-letter word gets shorter when you add two letters?|Short + er.','What can you hold with your right hand but never with your left?|Your left elbow.','Two fathers and two sons share three tickets. Everyone gets one. How?|A grandfather, his son and his grandson.','I fill the room without taking up floor space. What am I?|Light. Sound works too.','What goes up a chimney down, but won’t go down a chimney up?|An umbrella.','I’m in a minute once, a moment twice and a day never. What am I?|The letter M.','The more you take away from me, the bigger I get. What am I?|A hole.','What gets wetter as it dries?|A towel.','What starts with E, ends with E and usually has one letter inside?|An envelope.','What can be cracked, told and played?|A joke.','What disappears the moment you say its name aloud?|Silence.','I have a ring and no fingers. I wake you up. What am I?|An alarm clock.','You pass the runner in second place. What place are you in?|Second. You took their spot.','I have cities without people and rivers without water. What am I?|A map.','What has thirteen hearts and no lungs?|A suit of hearts in a deck of cards.','What word sounds the same after you remove its last four letters?|Queue. Just Q is enough.','What belongs to you but is usually spoken by other people?|Your name.'
+ ]);
+ var words=rows(['SILENT|LISTEN|Pay attention','EARTH|HEART|It beats','NIGHT|THING|An object','DUSTY|STUDY|A room for reading','ELBOW|BELOW|Underneath','ANGEL|ANGLE|Measured in degrees','LEMON|MELON|A bigger fruit','BRAG|GRAB|Take quickly','INCH|CHIN|Below your mouth','SCARE|ACRES|A measure of land','PEACH|CHEAP|A bargain','RACES|CARES|Looks after','SAVE|VASE|Holds flowers','CIDER|CRIED|Shed tears','STRESSED|DESSERTS|Save room for these','TEACH|CHEAT|Break the rules','REACT|CRATE|A packing box','NAMES|MEANS|Signifies','BELOW|ELBOW|A joint','GLEAN|ANGEL|A heavenly visitor','CLOUD|COULD|Past tense of can','COAST|TACOS|A folded feast','RESCUE|SECURE|Make safe','SPARE|PEARS|Orchard fruit','NOTES|STONE|A small rock','SHEET|THESE|The opposite of those','SALT|LAST|At the end','RAT|ART|A gallery might hold it','POST|STOP|A red light says it','PALE|LEAP|Jump','TEAM|MEAT|A butcher sells it','EAST|SEAT|Sit here']);
+ var dilemmas=rows([
+ 'Pause time for ten minutes a day|or rewind one minute, once a day?','Free train travel forever|or a free flight every year?','Speak every language|or understand every animal?','A kitchen that cleans itself|or laundry that folds itself?','A home above a bakery|or a bookshop by the sea?','Only crunchy food for a week|or only food you can eat with a spoon?','Know how every film ends|or forget your favourite film and watch it anew?','A tiny elephant as a pet|or a cat the size of a car?','An extra Sunday each month|or a shorter Monday every week?','Win every argument|or always know when to walk away?','One perfect photograph a day|or a replay of any five minutes?','Always find a parking spot|or always pick the fastest queue?','A secret garden on the roof|or a cinema in the basement?','A week without headphones|or a week without a pillow?','The perfect comeback on time|or the perfect gift every time?','Your own theme song on entry|or a laugh track when you tell a joke?','Walk through any locked door|or skip any queue with a smile?','Breakfast in the mountains|or dinner by the sea?','Read your pet’s thoughts|or let your pet read yours?','A year of free mangoes|or a lifetime of perfect chai?'
+ ]);
+ var roles=['a retired magician','a sleepy astronaut','a detective who hates clues','a fiercely competitive grandmother','a talking pigeon','a wedding photographer','a very polite ghost','a time-travelling chef','a nervous superhero','a runaway chess champion','a radio host who lost their voice','a courier from the future'];
+ var missions=['has to steal back the moon','must win a dance contest','finds tomorrow’s newspaper','accidentally buys a railway station','gets trapped in a family group chat','opens a café on Mars','wakes up in a different decade','is elected mayor by mistake','finds a door at the back of a fridge','has to save the last mango on Earth','discovers a city under the sofa','invents a machine that translates dreams'];
+ var plots=[],numbers=[];
+ roles.forEach(function(r,i){missions.forEach(function(m,j){plots.push([r,m]);numbers.push([i+2,j+2])})});
+ var live=null,revealed=false,quote=null,history=[],cursor=-1,lastToken='',held=null,cycle=0;
+ function fresh(){
+  var k=pick('genres',['word','vote','puzzle','film','math']),v;
+  if(k==='word'){v=pick('words',words);return ['Letter shuffle',v[0],v[2],v[1]]}
+  if(k==='vote'){v=pick('votes',dilemmas);return ['Pick a side',v[0],v[1]]}
+  if(k==='puzzle'){v=pick('riddles',pairs);return ['Riddle me this',v[0],'',v[1]]}
+  if(k==='film'){v=pick('plots',plots);return ['Pitch a movie',v[0][0].toUpperCase()+v[0].slice(1)+' '+v[1]+'.','What’s the title?']}
+  v=pick('numbers',numbers);
+  var a=v[0],b=v[1],x=a*2+b;
+  if((a+b)%2)return ['Quick maths','I double a number and add '+b+'. I get '+x+'.','What was my number?',a+'   ·   ('+x+' − '+b+') ÷ 2'];
+  return ['At the café',a+' cups of chai cost ₹'+(a*(b+8))+'.','What would '+(a+1)+' cups cost at the same price?','₹'+((a+1)*(b+8))+'   ·   ₹'+(b+8)+' per cup']
+ }
+ function greeting(lines){
+  var token=iso(lumaNow())+'|'+lastPeriod+'|'+greetingIndex+'|'+currentPage;
+  if(currentPage!=='hello'&&currentPage!=='home')return lines[0];
+  if(held&&token===lastToken){
+   var same=lines.find(function(x){return x.lead===held.lead});
+   if(!held.context||same)return same&&held.context?same:held;
+  }
+  lastToken=token;
+  var now=lumaNow(),seen=memory.context||(memory.context={});
+  var freshLines=lines.filter(function(x){var key=x.lead.replace(/^Around .+$/, 'Around');return !seen[key]||now-seen[key]>5400000});
+  var chosen=freshLines.find(function(x){return x.priority});
+  if(!chosen&&(!held||cycle%3===0))chosen=freshLines[0];
+  if(chosen){seen[chosen.lead.replace(/^Around .+$/, 'Around')]=now;save();held={lead:chosen.lead,detail:chosen.detail,context:true}}
+  else{var row=(memory.turn=(memory.turn||0)+1)%3===0?pick('scenes',sparks):pick('prompts',prompts);held={lead:row[0],detail:row[1]}}
+  cycle++;return held
+ }
+ function nextLine(delta){
+  if(delta<0&&cursor>0)cursor--;
+  else if(delta>0&&cursor<history.length-1)cursor++;
+  else if(delta>0||cursor<0){history.push(pick('quotes-'+quoteTheme,sayings[quoteTheme]));if(history.length>100)history.shift();cursor=history.length-1}
+  quote=history[cursor]
+ }
+ function show(){
+  if(!live){live=fresh();revealed=false}
+  var answer=live[3];
+  var auto=seconds&&textSeconds&&screens().length>1&&!paused&&sceneMode!=='alert';
+  if(answer&&auto&&elapsed>=Math.min(45,seconds*.5))revealed=true;
+  setLine('kicker',live[0]);setLine('headline',live[1]);setLine('caption',revealed?answer:live[2]);
+  setLine('forecast',location.hostname==='luma.local'?(answer&&!revealed&&auto?'Answer in a moment':''):answer&&!revealed?(auto?'OK or click to reveal   ·   Answer in a moment':'OK or click to reveal'):'');
+  document.body.classList.toggle('answered',revealed);
+  document.body.dataset.game=live[0];
+ }
+ function reveal(){
+  if(currentPage!=='play'||mode||busyMoving||!live||!live[3]||revealed)return false;
+  revealed=true;show();return true
+ }
+ var bannerUntil=0,bannerKey='';
+ function banner(note){
+  if(!note||note.score!==84)return note;
+  var now=lumaNow(),key=iso(now)+' '+note.text.split(' · ')[0];
+  if(memory.rain!==key||now-memory.rainAt>=1800000){
+   memory.rain=key;memory.rainAt=now;bannerUntil=now+40000;bannerKey=key;save()
+  }
+  return key===bannerKey&&now<bannerUntil?note:null
+ }
+ return {banner:banner,greeting:greeting,show:show,reveal:reveal,leave:function(){live=null;document.body.classList.remove('answered')},
+  resetQuotes:function(){quote=null;cursor=-1;history=[]},
+  line:function(delta){if(!quote||delta)nextLine(delta||1);return quote},
+  enabled:function(){return memory.play!==false},
+  toggle:function(){memory.play=!this.enabled();save()}
+ }
+})();
+
 function quotePanel(){
+ labelPlay();
  openPanel('quotes');put('heading','Quotes');$('quotesMenu').hidden=false;
  $('quotesMenu').querySelector('[data-theme="'+quoteTheme+'"]').focus()
 }
 function showQuote(){
- var words=sayings[quoteTheme],row=words[quoteIndex%words.length];
+ var row=spark.line(0);
  setLine('quoteTop',row[0]);setLine('quoteBottom',row[1])
 }
 function nextQuote(delta){
  if(busyMoving)return;
  phraseElapsed=0;var el=$('quotation');el.classList.add('fading');
  setTimeout(function(){
- quoteIndex=(quoteIndex+sayings[quoteTheme].length+delta)%sayings[quoteTheme].length;
+ spark.line(delta);
  showQuote();el.classList.remove('fading')
  },reduceMotion?0:650)
 }
 function chooseQuotes(theme){
  closePanel();agendaOpen=false;quoteOverride=!!theme;
- if(theme){if(['away','art'].includes(override))override='';quoteTheme=theme;quoteIndex=0;showQuote()}
- else quoteTheme=data.display&&data.display.theme||'calm';
+ if(theme){if(['away','art'].includes(override))override='';quoteTheme=theme;spark.resetQuotes();showQuote()}
+ else {quoteTheme=data.display&&data.display.theme||'calm';spark.resetQuotes()}
  lastGreeting='';elapsed=helloElapsed=phraseElapsed=0;
  currentPage=screens()[0];document.body.dataset.page=currentPage;
  render()
@@ -65,6 +178,21 @@ Array.from($('quotesMenu').querySelectorAll('button')).forEach(function(btn){btn
 $('quotesTV').onclick=quotePanel;
 $('quotesPC').onclick=quotePanel;
 $('holdPC').onclick=function(){togglePlayback();closePanel()};
+
+
+var playToggle=document.createElement('button'),playNow=document.createElement('button');
+playToggle.className=playNow.className='playControl';
+function labelPlay(){
+ playToggle.textContent='Play in full rotation  ·  '+(spark.enabled()?'On':'Off');
+ playNow.hidden=program!=='mix'||!!override||!spark.enabled()||quoteOverride;
+ playNow.textContent='Play a round now';
+}
+$('quotesMenu').appendChild(playNow);$('quotesMenu').appendChild(playToggle);
+playToggle.onclick=function(){spark.toggle();labelPlay();render()};
+playNow.onclick=function(){closePanel();agendaOpen=false;if(currentPage==='play'){spark.leave();elapsed=0;spark.show()}else changePage(1,'play')};
+$('screen').addEventListener('click',function(e){
+ if(!e.target.closest('button,a,input,select')&&spark.reveal()){e.stopImmediatePropagation();e.preventDefault()}
+},true);
 
 const modes=[
  ['','Automatic','Follow local time and upcoming plans.'],
@@ -145,7 +273,7 @@ function syncDisplays(s){
  if(!d&&!s.local)d={person:'Friend',program:'mix',seconds:180,view:'',theme:'calm',textSeconds:60};
  if(!d||JSON.stringify(d)===displaySignature)return;
  displaySignature=JSON.stringify(d);
- agendaOpen=false;quoteOverride=false;quoteTheme=d.theme;textSeconds=d.textSeconds;quoteIndex=0;
+ agendaOpen=false;quoteOverride=false;quoteTheme=d.theme;textSeconds=d.textSeconds;spark.resetQuotes();
  $('theme').value=d.theme;$('textPace').value=d.textSeconds;$('includeQuotes').checked=d.includeQuotes!==false;
  person=d.person;program=d.program;seconds=d.seconds;override=d.view;sceneMode=override||'auto';focusStart=d.started||lumaNow();localMode=false;explainMode();
  $('person').value=person;$('program').value=program;$('interval').value=seconds;$('view').value=override;
@@ -275,7 +403,7 @@ function contextualLines(){
  var fresh=weather&&!offline&&!data.failed.weather&&now-weather.at<1800000;
  var current=fresh&&weather.current,visible=data&&data.until>now&&!offline&&override!=='away';
  var pool=[],urgent=[];
- function add(lead,detail,priority){(priority?urgent:pool).push({lead:lead,detail:detail})}
+ function add(lead,detail,priority){(priority?urgent:pool).push({lead:lead,detail:detail,priority:!!priority})}
  var todayText=format(now,{weekday:'long',day:'numeric',month:'long'});
  add(opening,current?'It’s '+temp(current.temperature_2m)+' and '+description(current.weather_code).toLowerCase()+' in '+data.place.name+'.':todayText);
  if(!data)return pool;
@@ -337,7 +465,7 @@ function airTrend(){
 }
 var currentDetail='';
 function salutation(){
- var lines=contextualLines(),item=lines[greetingIndex%lines.length];
+ var lines=contextualLines(),item=data?spark.greeting(lines):lines[0];
  currentDetail=item.detail;
  return item.lead
 }
@@ -392,7 +520,9 @@ function screens(){
  if(program==='hello')return ['hello'];
  var list=['home','hello'];if(program==='mix'&&(!data||!data.display||data.display.includeQuotes!==false))list.push('quotes');
  if(program==='duet')return list;
- if(data&&data.weather)list.push('weather','solar');
+ if(data&&data.weather)list.push('weather');
+ if(program==='mix'&&spark.enabled())list.push('play');
+ if(data&&data.weather)list.push('solar');
  if(entries.length||tasks.length)list.push('agenda');
  if(data&&data.slides&&data.slides.length)list.push('photos');
  if(brief.some(function(x){return x.indexOf(' with a high of ')<0&&x.indexOf('Local time')!==0}))list.push('brief');
@@ -418,7 +548,7 @@ function changePage(delta,requested){
  setTimeout(function(){
  currentPage=sceneMode==='away'?'home':target;
  document.body.dataset.page=currentPage;
- if(currentPage==='quotes')quoteIndex++;if(currentPage==='hello'||currentPage==='home'){greetingIndex++;lastGreeting='';paintGreeting()}
+ if(currentPage==='quotes')spark.line(1);if(currentPage==='hello'||currentPage==='home'){greetingIndex++;lastGreeting='';paintGreeting()}
  updateStory();pagination();
  document.body.classList.remove('leaving');document.body.classList.add('arriving');
  setTimeout(function(){document.body.classList.remove('arriving');busyMoving=false},reduceMotion?0:1450)
@@ -444,8 +574,11 @@ function updateStory(){
  if(memory.getAttribute('src')!==src)memory.src=src
  }
  renderAgenda();if(!busyMoving&&!paused)pagination();var note=cards.find(function(a){return a.score>=84});
+ if(currentPage!=='agenda'&&currentPage!=='home'&&currentPage!=='play')note=spark.banner(note);else if(note&&note.score===84)note=null;
  setLine('notice',note&&currentPage!=='agenda'&&currentPage!=='home'&&sceneMode!=='away'?note.label+'   ·   '+note.text:'');
  setLine('miniTime',stamp(hm(now)));
+ if(currentPage==='play'){$('headline').style.fontSize='';spark.show();return}
+ spark.leave();
  var lines=[],heading='',name='',details='';if(currentPage==='quotes')showQuote();
  if(currentPage==='home'){
  lines=[currentDetail||$('date').textContent];
@@ -484,7 +617,7 @@ setInterval(function(){
  var auto=seconds&&screens().length>1&&sceneMode!=='alert';
  if(auto&&elapsed>=(override==='wind'?Math.max(300,seconds):seconds)&&sceneMode!=='alert'){changePage(1);return}
  if(['art','focus','night','desk'].includes(override))return;
- if(currentPage==='agenda')return;
+ if(currentPage==='agenda'||currentPage==='play')return;
  if(currentPage==='quotes'){if(textSeconds&&phraseElapsed>=Math.max(180,textSeconds)&&(!auto||seconds-elapsed>15))nextQuote(1);return}
  if(!textSeconds)return;
  if((currentPage==='home'||currentPage==='hello')&&helloElapsed>=textSeconds&&(!auto||seconds-elapsed>15)){
@@ -635,6 +768,29 @@ pagination();updateStory();paintGreeting();
  }
  }
 
+  function playArt(){
+  var type=document.body.dataset.game;
+  var colors=type==='Pitch a movie'?['#180f26','#63223e','#fc8159']:type==='Pick a side'?['#081925','#125367','#57d9be']:type==='Letter shuffle'?['#110f28','#3e2761','#b688ed']:['#09132c','#263868','#ef9771'];
+  fill(gradient(110,600,1570,300,colors));
+  var x=1160+24*Math.sin(t*.57),y=404+26*Math.cos(t*.42);
+  glow(x,y,515,colors[2],.41);stars(.37);
+  ctx.save();ctx.translate(x,y);ctx.rotate(-.42+.08*Math.sin(t*.35));
+  for(var j=0;j<5;j++)ring(0,0,193+j*28,.21-j*.022);
+  var planet=ctx.createLinearGradient(-60,-155,10,170);
+  planet.addColorStop(0,'#fff6ce');planet.addColorStop(.27,'#ffb97f');planet.addColorStop(.61,colors[2]);planet.addColorStop(1,colors[1]);
+  circle(0,0,155,planet);
+  ctx.save();ctx.beginPath();ctx.arc(0,0,155,0,TAU);ctx.clip();
+  for(var k=0;k<15;k++){
+   ctx.beginPath();ctx.moveTo(-180,26+k*10);ctx.bezierCurveTo(-48,-67+k*15,72,116+k*6,180,-25+k*11);
+   ctx.strokeStyle='rgba(36,13,58,'+(.08+k*.025)+')';ctx.lineWidth=2+k*.45;ctx.stroke()
+  }
+  ctx.restore();
+  ctx.save();ctx.scale(1,.23);ring(0,0,278,.8,0,PI);ring(0,0,260,.42,0,PI);ctx.restore();
+  for(var i=0;i<3;i++){var a=t*.13+i*2.05,r=193+i*56;circle(r*Math.cos(a),r*Math.sin(a),i===1?11:5,'#fff2cf')}
+  ctx.restore()
+ }
+
+
  function draw(ms){
  requestAnimationFrame(draw);
  if(document.hidden||ms-last<(reduceMotion?1200:75))return;
@@ -644,7 +800,7 @@ pagination();updateStory();paintGreeting();
  if(!reduceMotion&&!paused)t+=dt*(.12+Math.min(36,params.wind)*.009);
  if(previous!==currentPage){old.getContext('2d').drawImage(canvas,0,0);previous=currentPage;mix=reduceMotion?1:0}
  ctx.globalAlpha=1;
- if(currentPage==='quotes'){fill(gradient(0,0,W,H,['#080e25','#272140','#141325']));glow(1200,640,800,quoteTheme==='calm'?'#af6755':quoteTheme==='focus'?'#346b9b':'#8c5197',.69);stars(.55);for(var r=0;r<8;r++)ring(1200,860,260+43*r+14*Math.sin(t+r*.22),.1)}else if(currentPage==='hello')welcomeArt();else if(currentPage==='weather')weatherArt();else if(currentPage==='solar')sea();else if(currentPage==='agenda'){fill(gradient(0,0,W,H,['#0d182b','#18243a','#121228']));glow(1230,670,750,'#78425a',.45);glow(110,180,540,'#276779',.40);stars(.18)}else if(currentPage==='brief')agendaArt();else valley();
+ if(currentPage==='play')playArt();else if(currentPage==='quotes'){fill(gradient(0,0,W,H,['#080e25','#272140','#141325']));glow(1200,640,800,quoteTheme==='calm'?'#af6755':quoteTheme==='focus'?'#346b9b':'#8c5197',.69);stars(.55);for(var r=0;r<8;r++)ring(1200,860,260+43*r+14*Math.sin(t+r*.22),.1)}else if(currentPage==='hello')welcomeArt();else if(currentPage==='weather')weatherArt();else if(currentPage==='solar')sea();else if(currentPage==='agenda'){fill(gradient(0,0,W,H,['#0d182b','#18243a','#121228']));glow(1230,670,750,'#78425a',.45);glow(110,180,540,'#276779',.40);stars(.18)}else if(currentPage==='brief')agendaArt();else valley();
  ctx.globalAlpha=params.cover*.18;fill('#293850');ctx.globalAlpha=1;
  if(params.rain>.02||params.snow>.02){
  ctx.globalAlpha=Math.max(params.rain,params.snow)*.55;ctx.strokeStyle='#def6ff';
@@ -713,6 +869,7 @@ document.addEventListener('keydown',function(e){
  }
  if(mode==='quotes'&&data&&data.local&&back){stop();openPanel('prefs');return}
  if(!mode&&currentPage==='agenda'&&back){stop();exitAgenda();return}
+ if(!mode&&enter&&!e.repeat&&spark.reveal()){stop();return}
  if(!data||data.local)return;
  if(!mode&&enter){stop();tvMenu();return}
  if(!mode&&[37,39].includes(code)){stop();changePage(code===39?1:-1);return}

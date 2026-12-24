@@ -2,7 +2,7 @@
 
 **[Download Luma for Windows x64 with screen saver](https://raw.githubusercontent.com/monojoycodes/luma-smart-screen/main/Luma.zip?v=saver1)** · [Installation](#windows-screen-saver) · [SHA-256](Luma.zip.sha256)
 
-**[Download Luma TV APK · v0.1](https://raw.githubusercontent.com/monojoycodes/luma-smart-screen/main/tv.apk)** — Android TV and Google TV 8+. Open the link in Downloader on your TV stick. This is a locally signed test build.
+**[Download Luma TV APK · v0.2](https://raw.githubusercontent.com/monojoycodes/luma-smart-screen/main/tv.apk)** — Android TV and Google TV 8+. Open the link in Downloader on your TV stick. This is a locally signed test build.
 
 **A better Echo Show-style screen for the devices you already own.**
 

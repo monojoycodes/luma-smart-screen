@@ -26,5 +26,5 @@ java -jar "$b/lib/apksigner.jar" sign --ks "$Root/test.jks" --ks-pass pass:andro
 CheckBuild
 java -jar "$b/lib/apksigner.jar" verify --verbose "$d/Luma.apk"
 CheckBuild
-Copy-Item "$d/Luma.apk" ../Luma-TV-0.1.apk -Force
+Copy-Item "$d/Luma.apk" ../Luma-TV-0.2.apk -Force
 } finally { Pop-Location }
